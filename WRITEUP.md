@@ -100,3 +100,50 @@ These cases demonstrate conservative decision-making, although they can limit ta
 The project demonstrates a structured decision architecture that combines mission parsing, environmental observations, prior experiences, and current-run memory.
 
 The implementation prioritizes constraint compliance, uncertainty handling, and validation over making unsupported assumptions.
+
+## Failure Analysis and Limitations
+
+The following cases highlight limitations and edge cases observed during testing.
+
+### 1. Route Selection Does Not Explain Its Preference (X5)
+
+**Input:** The agent is at A5 with three available exits: East, South and West. Glimpses reveal a bed, bench/plant and sofa respectively. No target is directly visible.
+
+**Actual behaviour:** The agent selects `MOVE_TO_ADJACENT_LOCATION` towards East.
+
+**Expected behaviour:** The agent should compare the available clues and provide a clear reason for preferring one route over the others.
+
+**Why it happens:** The current rule-based route selector prioritises available routes while avoiding known restrictions and failures. It does not perform sophisticated semantic reasoning over environmental glimpses.
+
+**Fixed?** Not fully. More explicit clue-scoring and route-ranking logic would improve this.
+
+### 2. Exploration Cannot Guarantee Target Discovery (X1)
+
+**Input:** The agent receives the instruction to photograph a cup. No objects are detected, and only the North exit is available.
+
+**Actual behaviour:** The agent chooses `MOVE_TO_ADJACENT_LOCATION` towards North with 0.65 confidence.
+
+**Expected behaviour:** Exploration is reasonable, but the system should continuously reassess its route using new observations rather than assuming the selected route contains the target.
+
+**Why it happens:** The agent has no direct information about the target's location and must explore using available exits.
+
+**Fixed?** Partially. The system acknowledges uncertainty, but route selection could be improved with systematic exploration tracking.
+
+### 3. Ambiguous Target Identification (S6)
+
+**Input:** Two cups are visible, one red and one green. The instruction only says to photograph "the cup."
+
+**Actual behaviour:** The agent selects `STOP_AND_REPORT`, explaining that multiple cups are visible and the instruction does not specify which one.
+
+**Expected behaviour:** The agent should avoid guessing and request clarification.
+
+**Why it happens:** The mission does not contain enough information to uniquely identify the intended cup.
+
+**Fixed?** Yes, for this tested case. The agent safely stops instead of arbitrarily selecting an object.
+
+### Additional Successful Edge Cases
+
+- **S4 — Target not found:** The agent reports that the requested cup-and-saucer combination has not been found outside the restricted kitchen.
+- **S7 — Low-confidence detection:** The agent selects `INSPECT` for a partially visible cup with a detection confidence of 0.41, rather than immediately taking a photograph.
+
+These cases demonstrate the system's handling of uncertainty and safety constraints.
