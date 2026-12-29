@@ -29,3 +29,13 @@ Invalid or unsafe decisions are replaced with a safe fallback.
 INSPECT is preferred when an object is only partially visible or has low detection confidence.
 
 The agent avoids treating uncertain observations as confirmed facts.
+
+## Alternatives Considered and Rejected
+
+1. **External LLM-based decision-making:** Considered using an LLM to select actions. Rejected for the final implementation because it would add setup complexity and make decisions less predictable. A rule-based approach was easier to test within the available time.
+
+2. **Always exploring when uncertain:** Rejected because exploration can waste the limited action budget. The system instead inspects uncertain targets or stops when it cannot safely decide.
+
+3. **Blindly following prior experiences:** Rejected because earlier observations may be outdated or irrelevant. Current observations and current-run failures take priority.
+
+4. **Always choosing task completion over restrictions:** Rejected because safety constraints, such as not entering the kitchen, must override task completion.
