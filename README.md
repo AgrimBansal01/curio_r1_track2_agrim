@@ -19,7 +19,8 @@ The implementation:
 - Validates decisions before returning them.
 
 ### Architecture
-Mission parsing → Decision selection → Rule validation → Final action.
+
+The complete architecture diagram, including the mission parser, decision selector, validation layer and fallback mechanism, is available in [WRITEUP.md](WRITEUP.md).
 
 ### Project Structure
 ```text
