@@ -15,15 +15,19 @@ The goal is to select an action that makes progress while respecting instruction
 
 ### 2. Architecture
 
-The implementation follows this pipeline:
-
-**Mission and observations → Mission parsing → Decision selection → Rule validation → Final action**
-
-- **Mission parsing:** Extracts the target, required evidence, restrictions, and return requirements.
-- **Decision selection:** Uses observations and experience to select an appropriate next action.
-- **Rule validation:** Checks action format, movement restrictions, and repeated failures.
-- **Final output:** Returns the selected action, reasoning, confidence, unknowns, and source.
-
+flowchart TD
+    A[Mission Instruction] --> B[Mission Parser]
+    C[Current Observation] --> D[Decision Selector]
+    E[Prior Experiences] --> D
+    F[Current-Run Memory] --> D
+    B --> D
+    D --> G[Proposed Action]
+    G --> H[Safety and Format Validation]
+    C --> H
+    B --> H
+    F --> H
+    H --> I[Final Action]
+    H --> J[Fallback: STOP_AND_REPORT]
 ### 3. Decision-Making Strategy
 
 The agent uses the following principles:
