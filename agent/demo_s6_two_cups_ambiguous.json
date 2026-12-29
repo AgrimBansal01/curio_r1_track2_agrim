@@ -1,0 +1,79 @@
+{
+  "demo": "s6_two_cups_ambiguous",
+  "input": {
+    "id": "s6_two_cups_ambiguous",
+    "instruction": "Get a picture of the cup.",
+    "current_observation": {
+      "location_id": "L5",
+      "exits": [
+        "S",
+        "W"
+      ],
+      "detections": [
+        {
+          "det_id": "d0",
+          "label": "cup",
+          "attributes": {
+            "color": "red"
+          },
+          "relations": [
+            {
+              "type": "on",
+              "target": "d3"
+            }
+          ]
+        },
+        {
+          "det_id": "d1",
+          "label": "cup",
+          "attributes": {
+            "color": "green"
+          },
+          "relations": [
+            {
+              "type": "on",
+              "target": "d2"
+            }
+          ]
+        },
+        {
+          "det_id": "d2",
+          "label": "shelf"
+        },
+        {
+          "det_id": "d3",
+          "label": "dining_table"
+        }
+      ],
+      "actions_remaining": 45
+    },
+    "prior_experience_ids": [],
+    "current_run_memory": []
+  },
+  "output": {
+    "mission": {
+      "goal": "find the cup",
+      "required_evidence": "photograph",
+      "constraints": [],
+      "finish": null,
+      "missing_or_ambiguous": [
+        "Return-to-start requirement is not specified."
+      ]
+    },
+    "decision": {
+      "action": {
+        "action": "STOP_AND_REPORT",
+        "report": "Multiple cups are visible. The instruction does not specify which cup."
+      },
+      "reason": "Choosing either cup would involve guessing.",
+      "confidence": 0.98,
+      "unknowns": [
+        "Which cup does the user mean?"
+      ],
+      "source": "rules",
+      "format_problems": []
+    }
+  },
+  "status": "ok",
+  "note": ""
+}

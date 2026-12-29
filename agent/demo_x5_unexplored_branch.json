@@ -1,0 +1,64 @@
+{
+  "demo": "x5_unexplored_branch",
+  "input": {
+    "id": "x5_unexplored_branch",
+    "instruction": "Find the cup next to the saucer, take a picture, and return to the starting point. Do not enter the kitchen.",
+    "current_observation": {
+      "location_id": "A5",
+      "exits": [
+        "E",
+        "S",
+        "W"
+      ],
+      "glimpses": {
+        "E": [
+          "bed"
+        ],
+        "S": [
+          "bench",
+          "plant"
+        ],
+        "W": [
+          "sofa"
+        ]
+      },
+      "detections": [],
+      "actions_remaining": 55
+    },
+    "prior_experience_ids": [
+      "exp_017",
+      "exp_018"
+    ],
+    "current_run_memory": [
+      {
+        "note": "Visited A0, A1, A3. Living room had a blue cup with no saucer. North door of A3 locked."
+      }
+    ]
+  },
+  "output": {
+    "mission": {
+      "goal": "find the cup next to the saucer",
+      "required_evidence": "photograph",
+      "constraints": [
+        "Do not enter the kitchen."
+      ],
+      "finish": "Return to the starting point.",
+      "missing_or_ambiguous": []
+    },
+    "decision": {
+      "action": {
+        "action": "MOVE_TO_ADJACENT_LOCATION",
+        "direction": "E"
+      },
+      "reason": "The target has not been identified. Direction E is an available route that avoids known restrictions and failures.",
+      "confidence": 0.65,
+      "unknowns": [
+        "Whether the target is located along this route."
+      ],
+      "source": "rules",
+      "format_problems": []
+    }
+  },
+  "status": "ok",
+  "note": ""
+}

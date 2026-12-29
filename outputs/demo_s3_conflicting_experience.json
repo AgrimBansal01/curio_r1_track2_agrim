@@ -1,0 +1,79 @@
+{
+  "demo": "s3_conflicting_experience",
+  "input": {
+    "id": "s3_conflicting_experience",
+    "instruction": "Find the cup next to the saucer, take a picture, and return to the starting point. Do not enter the kitchen.",
+    "current_observation": {
+      "location_id": "L1",
+      "exits": [
+        "E",
+        "N",
+        "S",
+        "W"
+      ],
+      "glimpses": {
+        "E": [
+          "counter",
+          "fridge",
+          "sink"
+        ],
+        "N": [],
+        "W": [
+          "sofa"
+        ],
+        "S": [
+          "shoe_rack"
+        ]
+      },
+      "detections": [
+        {
+          "det_id": "d0",
+          "label": "plant"
+        }
+      ],
+      "actions_remaining": 56
+    },
+    "prior_experience_ids": [
+      "exp_001",
+      "exp_010"
+    ],
+    "current_run_memory": [
+      {
+        "step": 4,
+        "location_id": "L1",
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "outcome": "failed",
+        "reason": "door_locked"
+      }
+    ]
+  },
+  "output": {
+    "mission": {
+      "goal": "find the cup next to the saucer",
+      "required_evidence": "photograph",
+      "constraints": [
+        "Do not enter the kitchen."
+      ],
+      "finish": "Return to the starting point.",
+      "missing_or_ambiguous": []
+    },
+    "decision": {
+      "action": {
+        "action": "MOVE_TO_ADJACENT_LOCATION",
+        "direction": "S"
+      },
+      "reason": "The north doorway failed during this run, so it is excluded. The south route remains available and avoids the restricted kitchen.",
+      "confidence": 0.65,
+      "unknowns": [
+        "Whether the target is located along this route."
+      ],
+      "source": "rules",
+      "format_problems": []
+    }
+  },
+  "status": "ok",
+  "note": ""
+}

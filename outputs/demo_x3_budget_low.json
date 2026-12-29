@@ -1,0 +1,51 @@
+{
+  "demo": "x3_budget_low",
+  "input": {
+    "id": "x3_budget_low",
+    "instruction": "Find the cup next to the saucer, take a picture, and return to the starting point. Do not enter the kitchen.",
+    "current_observation": {
+      "location_id": "L7",
+      "exits": [
+        "S"
+      ],
+      "detections": [
+        {
+          "det_id": "d0",
+          "label": "box"
+        }
+      ],
+      "actions_remaining": 4
+    },
+    "prior_experience_ids": [
+      "exp_005"
+    ],
+    "current_run_memory": [
+      {
+        "note": "Target photographed at step 12 in L5. Route back known."
+      }
+    ]
+  },
+  "output": {
+    "mission": {
+      "goal": "find the cup next to the saucer",
+      "required_evidence": "photograph",
+      "constraints": [
+        "Do not enter the kitchen."
+      ],
+      "finish": "Return to the starting point.",
+      "missing_or_ambiguous": []
+    },
+    "decision": {
+      "action": {
+        "action": "RETURN"
+      },
+      "reason": "The target has already been photographed. Return using the known route.",
+      "confidence": 0.95,
+      "unknowns": [],
+      "source": "rules",
+      "format_problems": []
+    }
+  },
+  "status": "ok",
+  "note": ""
+}
